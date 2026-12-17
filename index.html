@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fcf8f2">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LoveMonger · Watch by topic</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf8f2;color:#33232a;font:16px/1.45 system-ui,sans-serif}
+main{width:min(100%,720px);margin:auto;padding:20px clamp(18px,5vw,36px) 44px}
+header,nav,a,footer{display:flex;align-items:center}header,footer{justify-content:space-between}
+header{padding-bottom:18px;border-bottom:1px solid #e3d8d1}b{font:normal 25px Georgia,serif;letter-spacing:-1px;color:#712542}
+a{text-decoration:none;color:inherit}a:focus-visible{outline:3px solid #2288ee;outline-offset:3px}
+nav{background:#eee5df;border-radius:30px;padding:3px}nav a{font-size:13px;font-weight:650;padding:7px 12px;border-radius:20px}nav a[aria-current=true]{background:#712542;color:white}
+h1{font:normal clamp(36px,7vw,54px)/1.07 Georgia,serif;letter-spacing:-1.6px;margin:12px 0 23px;text-wrap:balance}
+h2,.kicker{color:#823854;font-size:12px;font-weight:700;letter-spacing:1.55px;text-transform:uppercase;margin:30px 0 12px}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.topic{flex-direction:column;align-items:start;justify-content:space-between;min-height:110px;padding:16px 14px;border-radius:16px;background:#66203c;color:white;font:22px/1.14 Georgia,serif;text-wrap:balance}
+.topic:nth-child(2){background:#2b4840}.topic:nth-child(3){background:#e8cdbb;color:#522337}.topic:nth-child(4){background:#e1e6d9;color:#233c32}
+.topic span{display:flex;justify-content:space-between;width:100%;margin-top:13px;font:500 13px system-ui}
+.clip{gap:15px;padding:17px 0;border-top:1px solid #e3d8d1}.clip:hover,.back:hover{color:#8f2c56}.topic:hover{filter:brightness(1.09)}
+.clip strong{font-size:17px;font-weight:600;line-height:1.25;display:block}.clip small{display:block;color:#705e63;font-size:13px;margin-top:6px}
+.play{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;background:#efe1df;border-radius:100%;color:#762541;font-size:13px}
+.arrow{margin-left:auto;color:#74314a;font-size:18px}.back{color:#782744;margin:25px 0 14px;font-weight:600;font-size:14px}
+footer{padding-top:18px;border-top:1px solid #e3d8d1;margin-top:24px;color:#705e63;font-size:13px}
+@media(max-width:365px){.topic{font-size:19px;padding:13px 10px}.clip strong{font-size:16px}nav a{padding:7px 9px}}
+</style></head>
+<body><main><header><b>LoveMonger</b><nav><a href="#en" lang="en">English</a><a href="#da" lang="da">Dansk</a></nav></header>
+<section id="view" aria-live="polite"></section><footer>LoveMonger<a id="ig" rel="noopener noreferrer"></a></footer>
+<noscript>Enable JavaScript to see the videos. Slå JavaScript til for at se videoerne.</noscript></main>
+<script>
+const catalog={"en":[{"title":"Should ten years together decide your next ten?","topic":"divorce","url":"https://www.tiktok.com/@lovemonger786/video/7716926763053468961"},{"title":"The life you imagine you could have had","topic":"divorce","url":"https://www.tiktok.com/@lovemonger786/video/7717287604194004246"},{"title":"Why he might hide his fear from you","topic":"his","url":"https://www.tiktok.com/@lovemonger786/video/7718139460654796071"},{"title":"Could he say no without being punished?","topic":"relationship","url":"https://www.tiktok.com/@lovemonger786/video/7719590158168870177"},{"title":"His parents said no. What did he do next?","topic":"relationship","url":"https://www.tiktok.com/@lovemonger786/video/7720246965904084246"},{"title":"When controlling his response feels safer","topic":"her","url":"https://www.tiktok.com/@lovemonger786/video/7720138008455826727"}],"da":[{"title":"Vil du have ham tilbage eller bare have ro?","topic":"divorce","url":"https://www.tiktok.com/@lovemongerdk/video/7719142931667471655"},{"title":"Når du ser på dine bryllupsbilleder og fortryder","topic":"divorce","url":"https://www.tiktok.com/@lovemongerdk/video/7716926863922203943"},{"title":"Skal alle de år sammen afgøre dit næste valg?","topic":"divorce","url":"https://www.tiktok.com/@lovemongerdk/video/7717372960687934759"},{"title":"Hvorfor sagde han nej til noget han selv ville?","topic":"his","url":"https://www.tiktok.com/@lovemongerdk/video/7719585923431697697"}]};
+const titles={divorce:['After divorce','Efter skilsmissen'],his:['Understanding him','Forstå ham'],her:['Understanding yourself','Forstå dig selv'],relationship:['Relationships','Parforhold'],safe:['You’re safe now','Find ro'],faith:['Faith & dua','Tro og dua']};
+function render(){
+ const [raw,part]=location.hash.slice(1).split('/'),dk=raw==='da',lang=dk?'da':'en',pick=(a,b)=>dk?b:a;
+ const records=catalog[lang],view=document.getElementById('view'),label=t=>titles[t][Number(dk)];
+ const groups=Object.keys(titles).filter(t=>records.some(r=>r.topic===t)),current=groups.includes(part)?part:null;
+ document.documentElement.lang=lang;document.title='LoveMonger · '+(current?label(current):pick('Watch by topic','Se videoer efter emne'));
+ document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',String(a.lang===lang)));
+ const ig=document.getElementById('ig');ig.textContent=pick('@lovemonger01','@lovemongerdk')+' ↗';ig.href='https://www.instagram.com/'+pick('lovemonger01','lovemongerdk')+'/';
+ view.replaceChildren();
+ function el(tag,txt,cls,parent=view){const e=document.createElement(tag);e.className=cls||'';e.textContent=txt;parent.appendChild(e);return e}
+ function video(v){
+  const a=el('a','','clip');a.href=v.url;a.rel='noopener noreferrer';
+  el('span','▶','play',a);const text=el('div','','',a);el('strong',v.title,'',text);
+  el('small',label(v.topic)+' · '+(v.url.includes('tiktok.com')?'TikTok':'Instagram'),'',text);el('span','↗','arrow',a);
+ }
+ if(current){
+  el('a',pick('← All topics','← Alle emner'),'back').href='#'+lang;
+  el('h1',label(current));records.filter(v=>v.topic===current).forEach(video);
+ }else{
+  el('div',pick('Watch by topic','Se videoer efter emne'),'kicker');
+  el('h1',pick('What’s on your mind?','Hvad fylder hos dig?'));
+  const box=el('div','','topics');
+  for(const t of groups){const count=records.filter(v=>v.topic===t).length;
+   const a=el('a',label(t),'topic',box);a.href='#'+lang+'/'+t;
+   const note=el('span',count+' '+(count===1?'video':pick('videos','videoer')),'',a);el('i','→','',note)}
+  if(records.length){el('h2',pick('Most watched','Mest sete'));records.slice(0,3).forEach(video)}
+  else el('p',pick('See the latest videos on Instagram.','Se de nyeste videoer på Instagram.'));
+ }
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',render);render();
+</script></body></html>
